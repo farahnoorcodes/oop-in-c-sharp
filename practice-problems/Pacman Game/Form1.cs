@@ -65,7 +65,10 @@ namespace Pacman_Game
         private void GameTimerEvent(object sender, EventArgs e)
         {
             playerMovement();
-            
+            foreach(PictureBox wall in wallsList)
+            {
+                checkBoundaries(pacman, wall);
+            }
         }
 
         private void startButtonClick(object sender, EventArgs e)
@@ -122,7 +125,7 @@ namespace Pacman_Game
             {
                 pacman.Top = this.ClientSize.Height - pacman.Height;
             }
-            if (pacman.Top + pacman.Width > this.ClientSize.Height)
+            if (pacman.Top + pacman.Height > this.ClientSize.Height)
             {
                 pacman.Top = -10;
             }
@@ -147,6 +150,18 @@ namespace Pacman_Game
                     noRight = true;
                     goRight = false;
                     pacman.Left = wall.Left - pacman.Width - 2;
+                }
+                if (goUp)
+                {
+                    noUp = true;
+                    goUp = false;
+                    pacman.Top = wall.Bottom + 2;
+                }
+                if (goDown)
+                {
+                    noDown = true;
+                    goDown = false;
+                    pacman.Top = wall.Top - pacman.Height - 2;
                 }
             }
         }
