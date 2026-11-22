@@ -65,6 +65,7 @@ namespace Pacman_Game
         private void GameTimerEvent(object sender, EventArgs e)
         {
             playerMovement();
+            
         }
 
         private void startButtonClick(object sender, EventArgs e)
@@ -125,12 +126,29 @@ namespace Pacman_Game
             {
                 pacman.Top = -10;
             }
+
         }
         private void shoeCoins()
         {
         }
         private void checkBoundaries(PictureBox pacman, PictureBox wall)
         {
+            if (pacman.Bounds.IntersectsWith(wall.Bounds))
+            {
+                if (goLeft)
+                {
+                    noLeft = true;
+                    goLeft = false;
+                    pacman.Left = wall.Right+2;
+
+                }
+                if (goRight)
+                {
+                    noRight = true;
+                    goRight = false;
+                    pacman.Left = wall.Left - pacman.Width - 2;
+                }
+            }
         }
         private void collectingCoins(PictureBox pacman, PictureBox coin)
         {
