@@ -117,6 +117,14 @@ namespace Pacman_Game
             {
                 pacman.Left = -10;
             }
+            if (pacman.Top < -30)
+            {
+                pacman.Top = this.ClientSize.Height - pacman.Height;
+            }
+            if (pacman.Top + pacman.Width > this.ClientSize.Height)
+            {
+                pacman.Top = -10;
+            }
         }
         private void shoeCoins()
         {
