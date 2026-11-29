@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Pacman_Game));
             this.pacman = new System.Windows.Forms.PictureBox();
             this.wall3 = new System.Windows.Forms.PictureBox();
             this.wall4 = new System.Windows.Forms.PictureBox();
@@ -245,9 +246,9 @@
             // wall3
             // 
             this.wall3.BackColor = System.Drawing.Color.Turquoise;
-            this.wall3.Location = new System.Drawing.Point(12, 41);
+            this.wall3.Location = new System.Drawing.Point(12, 24);
             this.wall3.Name = "wall3";
-            this.wall3.Size = new System.Drawing.Size(39, 221);
+            this.wall3.Size = new System.Drawing.Size(39, 238);
             this.wall3.TabIndex = 7;
             this.wall3.TabStop = false;
             this.wall3.Tag = "wall";
@@ -258,7 +259,7 @@
             this.wall4.BackColor = System.Drawing.Color.Turquoise;
             this.wall4.Location = new System.Drawing.Point(12, 445);
             this.wall4.Name = "wall4";
-            this.wall4.Size = new System.Drawing.Size(39, 221);
+            this.wall4.Size = new System.Drawing.Size(39, 245);
             this.wall4.TabIndex = 6;
             this.wall4.TabStop = false;
             this.wall4.Tag = "wall";
@@ -267,9 +268,9 @@
             // 
             this.wall.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.wall.BackColor = System.Drawing.Color.Turquoise;
-            this.wall.Location = new System.Drawing.Point(957, 41);
+            this.wall.Location = new System.Drawing.Point(957, 31);
             this.wall.Name = "wall";
-            this.wall.Size = new System.Drawing.Size(39, 221);
+            this.wall.Size = new System.Drawing.Size(39, 231);
             this.wall.TabIndex = 5;
             this.wall.TabStop = false;
             this.wall.Tag = "wall";
@@ -280,7 +281,7 @@
             this.wall7.BackColor = System.Drawing.Color.Turquoise;
             this.wall7.Location = new System.Drawing.Point(957, 445);
             this.wall7.Name = "wall7";
-            this.wall7.Size = new System.Drawing.Size(39, 221);
+            this.wall7.Size = new System.Drawing.Size(39, 230);
             this.wall7.TabIndex = 4;
             this.wall7.TabStop = false;
             this.wall7.Tag = "wall";
@@ -288,7 +289,7 @@
             // wall2
             // 
             this.wall2.BackColor = System.Drawing.Color.Turquoise;
-            this.wall2.Location = new System.Drawing.Point(12, 12);
+            this.wall2.Location = new System.Drawing.Point(12, -4);
             this.wall2.Name = "wall2";
             this.wall2.Size = new System.Drawing.Size(289, 39);
             this.wall2.TabIndex = 3;
@@ -299,7 +300,7 @@
             // 
             this.wall5.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.wall5.BackColor = System.Drawing.Color.Turquoise;
-            this.wall5.Location = new System.Drawing.Point(12, 655);
+            this.wall5.Location = new System.Drawing.Point(12, 672);
             this.wall5.Name = "wall5";
             this.wall5.Size = new System.Drawing.Size(289, 39);
             this.wall5.TabIndex = 2;
@@ -310,7 +311,7 @@
             // 
             this.wall6.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.wall6.BackColor = System.Drawing.Color.Turquoise;
-            this.wall6.Location = new System.Drawing.Point(707, 655);
+            this.wall6.Location = new System.Drawing.Point(707, 672);
             this.wall6.Name = "wall6";
             this.wall6.Size = new System.Drawing.Size(289, 39);
             this.wall6.TabIndex = 1;
@@ -321,7 +322,7 @@
             // 
             this.wall1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.wall1.BackColor = System.Drawing.Color.Turquoise;
-            this.wall1.Location = new System.Drawing.Point(707, 12);
+            this.wall1.Location = new System.Drawing.Point(707, -4);
             this.wall1.Name = "wall1";
             this.wall1.Size = new System.Drawing.Size(289, 39);
             this.wall1.TabIndex = 0;
@@ -1630,9 +1631,11 @@
             this.Controls.Add(this.wall1);
             this.DoubleBuffered = true;
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MinimizeBox = false;
             this.Name = "Pacman_Game";
-            this.Text = "Pacman_Game";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "Pacman Game";
             this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.keyIsDown);
             ((System.ComponentModel.ISupportInitialize)(this.pacman)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wall3)).EndInit();

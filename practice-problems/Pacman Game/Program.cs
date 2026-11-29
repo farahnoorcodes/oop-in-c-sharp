@@ -16,7 +16,9 @@ namespace Pacman_Game
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Pacman_Game());
+            Application.Run(new splashform());
+            
+            
         }
     }
 }

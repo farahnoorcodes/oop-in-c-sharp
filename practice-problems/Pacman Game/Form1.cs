@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
@@ -18,7 +19,8 @@ namespace Pacman_Game
         List<PictureBox> coinsList = new List<PictureBox>();
         int speed = 8;
         int score = 0;
-        //ghost will be created in the future
+        Ghost red,yellow,pink,blue;
+        List<Ghost> ghostsList = new List<Ghost>();
         public Pacman_Game()
         {
             InitializeComponent();
@@ -69,6 +71,23 @@ namespace Pacman_Game
             {
                 checkBoundaries(pacman, wall);
             }
+            foreach(PictureBox coin in coinsList)
+            {
+                collectingCoins(pacman, coin);
+            }
+            if (score == coinsList.Count())
+            {
+                showCoins();
+                score = 0;
+            }
+            red.ghostmovement(pacman);
+            yellow.ghostmovement(pacman);
+            pink.ghostmovement(pacman);
+            blue.ghostmovement(pacman);
+            foreach (Ghost g in ghostsList)
+            {
+                ghostCollision(g, pacman, g.image);
+            }
         }
 
         private void startButtonClick(object sender, EventArgs e)
@@ -77,7 +96,10 @@ namespace Pacman_Game
             panel.Visible = false;
             goLeft=goRight= goUp = goDown = noLeft = noRight = noUp = noDown = false;
             score = 0;
-            //add ghost creation in the future
+            red.image.Location = new Point(60, 60);
+            yellow.image.Location = new Point(560, 60);
+            pink.image.Location = new Point(60, 350);
+            blue.image.Location = new Point(560, 350);
             GameTimer.Start();
         }
         private void setUp()
@@ -92,9 +114,16 @@ namespace Pacman_Game
                 {
                     coinsList.Add((PictureBox)x);
                 }
+                
             }
-            this.Text = wallsList.Count + "          " + coinsList.Count;
+            red = new Ghost(this, Properties.Resources.red, 60, 60); ghostsList.Add(red);
+            yellow = new Ghost(this, Properties.Resources.yellow, 560, 60); ghostsList.Add(yellow);
+            pink = new Ghost(this, Properties.Resources.pink, 60, 350); ghostsList.Add(pink);
+            blue = new Ghost(this, Properties.Resources.blue, 560, 350); ghostsList.Add(blue);
+            this.Text = "Pacman Game";
+
         }
+
         private void playerMovement()
         {
             if(goLeft)
@@ -131,8 +160,12 @@ namespace Pacman_Game
             }
 
         }
-        private void shoeCoins()
+        private void showCoins()
         {
+            foreach(PictureBox coin in coinsList)
+            {
+                coin.Visible = true;
+            }
         }
         private void checkBoundaries(PictureBox pacman, PictureBox wall)
         {
@@ -167,12 +200,63 @@ namespace Pacman_Game
         }
         private void collectingCoins(PictureBox pacman, PictureBox coin)
         {
+            if (pacman.Bounds.IntersectsWith(coin.Bounds))
+            {
+                if (coin.Visible)
+                {
+                    coin.Visible = false;
+                    score += 1;
+                }
+            }
         }
         private void ghostCollision(Ghost g,PictureBox pacman,PictureBox ghost)
         {
+            if(pacman.Bounds.IntersectsWith(ghost.Bounds))
+            {
+                int best = saveHighScore();
+                gameOver("Game Over!!!  Score: " + score + "  Best: " + best);
+                g.changeDirection();
+            }
         }
-        private void gameOver()
+        private void gameOver(string message)
         {
+            panel.Visible = true;
+            panel.Enabled = true;
+            GameTimer.Stop();
+            showCoins();
+            pacman.Location = new Point(300, 200);
+            label2.Text = message;
+        }
+        private int saveHighScore()
+        {
+            string[] lines = File.ReadAllLines(Sessions.DbPath);
+            int best = 0;
+
+            for (int i = 0; i < lines.Length; i++)
+            {
+                string[] parts = lines[i].Split(',');
+
+                // TODO 1: if parts[0].Trim() is the same as Sessions.Username
+                if (parts[0].Trim() == Sessions.Username)
+                {
+                    // TODO 2: if parts.Length > 3, put int.Parse(parts[3]) in best
+                    if (parts.Length > 3)
+                    {
+                        best = int.Parse(parts[3]);
+                    }
+                    // TODO 3: if score is greater than best, set best = score
+                    if (score > best)
+                    {
+                        best = score;
+                    }
+                    // TODO 4: lines[i] = parts[0] + "," + parts[1] + "," + parts[2] + "," + best
+                    lines[i] = parts[0] + "," + parts[1] + "," + parts[2] + "," + best;
+                }
+                
+            }
+
+            File.WriteAllLines(Sessions.DbPath, lines);
+            return best;
         }
     }
 }
